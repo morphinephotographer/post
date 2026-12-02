@@ -20,6 +20,8 @@
 - Saves JPEGs to a `post.` folder next to your originals, or to a folder you choose. Originals are never changed or overwritten.
 - Quality, crop, borders and sharpening when you need them.
 - Shows progress and size before and after. Menu bar icon and launch at login.
+- English, Ukrainian and Russian interface: follows your macOS language.
+- Hide the Dock icon: right-click the menu bar icon and turn off **Show Dock icon**.
 
 ## How it compresses
 
@@ -32,7 +34,7 @@ Float32 decode → ICC profile to sRGB → Lanczos3 in linear light → JPEG 4:4
 
 ## Build from source
 
-Needs an Apple Silicon Mac, Xcode Command Line Tools (checked with Swift 6.4.2 and SDK 26.5) and CMake 3.15+. Set `POST_SDK` if your SDK is in another place. Code and interface notes are partly in Russian.
+Needs an Apple Silicon Mac, Xcode Command Line Tools (checked with Swift 6.4.2 and SDK 26.5) and CMake 3.15+. Set `POST_SDK` if your SDK is in another place. Some messages and code notes are in Russian.
 
 ```sh
 git clone https://github.com/morphinephotographer/post.git
