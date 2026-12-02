@@ -1,0 +1,866 @@
+{
+  "date": "2026-12-02",
+  "hardware": "Apple M1 Pro / MacBookPro18,3 / 16 GiB",
+  "os": "macOS 27.2.1 (26B131)",
+  "sdk": "26.5",
+  "build": "release, Swift 6.4.2, libjpeg-turbo 3.2.1 ARM SIMD",
+  "engine": "0.1.0-float32-lanczos3+102mp-benchmark",
+  "budgetBytes": 4294967296,
+  "watchdogBytes": 5100273664,
+  "acceptancePassed": true,
+  "cases": [
+    {
+      "case": "p3-o1-1080",
+      "exitCode": 0,
+      "completedRuns": 2,
+      "dimensions": [
+        1080,
+        765
+      ],
+      "elapsedSeconds": [
+        5.081987023353577,
+        2.798535943031311
+      ],
+      "completedPeakFootprintBytes": [
+        3279916512,
+        3437925128
+      ],
+      "observedPeakBytes": 3437925128,
+      "within4GiB": true,
+      "outputSHA256": [
+        "2f9530a2bb5ed623631f58e1519739f3e2ce2b14d84e30c64efb468eb4210e93"
+      ],
+      "stageSamples": [
+        [
+          {
+            "currentFootprintBytes": 1720776,
+            "elapsedSeconds": 1.800060272216797e-05,
+            "label": "Проверка исходника",
+            "peakFootprintBytes": 1720776,
+            "progress": 0.03
+          },
+          {
+            "currentFootprintBytes": 3179120,
+            "elapsedSeconds": 0.008434057235717773,
+            "label": "Декодирование • Float32",
+            "peakFootprintBytes": 3195528,
+            "progress": 0.12
+          },
+          {
+            "currentFootprintBytes": 1647512480,
+            "elapsedSeconds": 4.036915063858032,
+            "label": "Lanczos3 • изменение размера",
+            "peakFootprintBytes": 3279916512,
+            "progress": 0.4
+          },
+          {
+            "currentFootprintBytes": 162318184,
+            "elapsedSeconds": 5.055675029754639,
+            "label": "Резкость и квантование",
+            "peakFootprintBytes": 3279916512,
+            "progress": 0.7
+          },
+          {
+            "currentFootprintBytes": 164857728,
+            "elapsedSeconds": 5.067511081695557,
+            "label": "JPEG 4:4:4 • sRGB",
+            "peakFootprintBytes": 3279916512,
+            "progress": 0.82
+          },
+          {
+            "currentFootprintBytes": 171345816,
+            "elapsedSeconds": 5.079752087593079,
+            "label": "Безопасное сохранение",
+            "peakFootprintBytes": 3279916512,
+            "progress": 0.94
+          },
+          {
+            "currentFootprintBytes": 171493272,
+            "elapsedSeconds": 5.082005023956299,
+            "label": "Готово",
+            "peakFootprintBytes": 3279916512,
+            "progress": 1
+          }
+        ],
+        [
+          {
+            "currentFootprintBytes": 171755416,
+            "elapsedSeconds": 2.0265579223632812e-06,
+            "label": "Проверка исходника",
+            "peakFootprintBytes": 3279916512,
+            "progress": 0.03
+          },
+          {
+            "currentFootprintBytes": 171820976,
+            "elapsedSeconds": 0.008136987686157227,
+            "label": "Декодирование • Float32",
+            "peakFootprintBytes": 3279916512,
+            "progress": 0.12
+          },
+          {
+            "currentFootprintBytes": 1805521096,
+            "elapsedSeconds": 1.9297029972076416,
+            "label": "Lanczos3 • изменение размера",
+            "peakFootprintBytes": 3437925128,
+            "progress": 0.4
+          },
+          {
+            "currentFootprintBytes": 172706864,
+            "elapsedSeconds": 2.7733349800109863,
+            "label": "Резкость и квантование",
+            "peakFootprintBytes": 3437925128,
+            "progress": 0.7
+          },
+          {
+            "currentFootprintBytes": 172706864,
+            "elapsedSeconds": 2.785054087638855,
+            "label": "JPEG 4:4:4 • sRGB",
+            "peakFootprintBytes": 3437925128,
+            "progress": 0.82
+          },
+          {
+            "currentFootprintBytes": 174820400,
+            "elapsedSeconds": 2.796686053276062,
+            "label": "Безопасное сохранение",
+            "peakFootprintBytes": 3437925128,
+            "progress": 0.94
+          },
+          {
+            "currentFootprintBytes": 174836784,
+            "elapsedSeconds": 2.798538088798523,
+            "label": "Готово",
+            "peakFootprintBytes": 3437925128,
+            "progress": 1
+          }
+        ]
+      ]
+    },
+    {
+      "case": "p3-o1-3072",
+      "exitCode": 0,
+      "completedRuns": 2,
+      "dimensions": [
+        3072,
+        2176
+      ],
+      "elapsedSeconds": [
+        3.370487928390503,
+        9.10252296924591
+      ],
+      "completedPeakFootprintBytes": [
+        3350498880,
+        3352040200
+      ],
+      "observedPeakBytes": 3352040200,
+      "within4GiB": true,
+      "outputSHA256": [
+        "dc3ad26728d8f51ab784f83796c4cddc6e00d025ec1e0b3c62cf144557b1e2cd"
+      ],
+      "stageSamples": [
+        [
+          {
+            "currentFootprintBytes": 1737160,
+            "elapsedSeconds": 5.0067901611328125e-06,
+            "label": "Проверка исходника",
+            "peakFootprintBytes": 1737160,
+            "progress": 0.03
+          },
+          {
+            "currentFootprintBytes": 3228296,
+            "elapsedSeconds": 0.01646602153778076,
+            "label": "Декодирование • Float32",
+            "peakFootprintBytes": 3244704,
+            "progress": 0.12
+          },
+          {
+            "currentFootprintBytes": 1718094848,
+            "elapsedSeconds": 1.2606079578399658,
+            "label": "Lanczos3 • изменение размера",
+            "peakFootprintBytes": 3350498880,
+            "progress": 0.4
+          },
+          {
+            "currentFootprintBytes": 503810184,
+            "elapsedSeconds": 2.696146011352539,
+            "label": "Резкость и квантование",
+            "peakFootprintBytes": 3350498880,
+            "progress": 0.7
+          },
+          {
+            "currentFootprintBytes": 523929736,
+            "elapsedSeconds": 2.8197139501571655,
+            "label": "JPEG 4:4:4 • sRGB",
+            "peakFootprintBytes": 3350498880,
+            "progress": 0.82
+          },
+          {
+            "currentFootprintBytes": 569870520,
+            "elapsedSeconds": 3.354259967803955,
+            "label": "Безопасное сохранение",
+            "peakFootprintBytes": 3350498880,
+            "progress": 0.94
+          },
+          {
+            "currentFootprintBytes": 570017976,
+            "elapsedSeconds": 3.37049400806427,
+            "label": "Готово",
+            "peakFootprintBytes": 3350498880,
+            "progress": 1
+          }
+        ],
+        [
+          {
+            "currentFootprintBytes": 570263736,
+            "elapsedSeconds": 2.9802322387695312e-06,
+            "label": "Проверка исходника",
+            "peakFootprintBytes": 3350498880,
+            "progress": 0.03
+          },
+          {
+            "currentFootprintBytes": 570329296,
+            "elapsedSeconds": 0.014863967895507812,
+            "label": "Декодирование • Float32",
+            "peakFootprintBytes": 3350498880,
+            "progress": 0.12
+          },
+          {
+            "currentFootprintBytes": 1719636168,
+            "elapsedSeconds": 7.69995391368866,
+            "label": "Lanczos3 • изменение размера",
+            "peakFootprintBytes": 3352040200,
+            "progress": 0.4
+          },
+          {
+            "currentFootprintBytes": 505384272,
+            "elapsedSeconds": 8.929819941520691,
+            "label": "Резкость и квантование",
+            "peakFootprintBytes": 3352040200,
+            "progress": 0.7
+          },
+          {
+            "currentFootprintBytes": 525438288,
+            "elapsedSeconds": 9.025445938110352,
+            "label": "JPEG 4:4:4 • sRGB",
+            "peakFootprintBytes": 3352040200,
+            "progress": 0.82
+          },
+          {
+            "currentFootprintBytes": 571215208,
+            "elapsedSeconds": 9.099548935890198,
+            "label": "Безопасное сохранение",
+            "peakFootprintBytes": 3352040200,
+            "progress": 0.94
+          },
+          {
+            "currentFootprintBytes": 571231592,
+            "elapsedSeconds": 9.102523922920227,
+            "label": "Готово",
+            "peakFootprintBytes": 3352040200,
+            "progress": 1
+          }
+        ]
+      ]
+    },
+    {
+      "case": "p3-o1-1440-batch",
+      "exitCode": 0,
+      "completedRuns": 5,
+      "dimensions": [
+        1440,
+        1020
+      ],
+      "elapsedSeconds": [
+        3.603080987930298,
+        3.519829034805298,
+        2.3855340480804443,
+        2.3042349815368652,
+        3.3979610204696655
+      ],
+      "completedPeakFootprintBytes": [
+        3287666192,
+        3500921680,
+        3502118888,
+        3503250560,
+        3504726296
+      ],
+      "observedPeakBytes": 3504726296,
+      "within4GiB": true,
+      "outputSHA256": [
+        "90e9e2163da3b83ee66b652da6634226408d4b46be359ac09ffc6c4b06e089ca"
+      ],
+      "stageSamples": [
+        [
+          {
+            "currentFootprintBytes": 1737160,
+            "elapsedSeconds": 4.0531158447265625e-06,
+            "label": "Проверка исходника",
+            "peakFootprintBytes": 1737160,
+            "progress": 0.03
+          },
+          {
+            "currentFootprintBytes": 3211912,
+            "elapsedSeconds": 0.014072060585021973,
+            "label": "Декодирование • Float32",
+            "peakFootprintBytes": 3228320,
+            "progress": 0.12
+          },
+          {
+            "currentFootprintBytes": 1655262160,
+            "elapsedSeconds": 1.7815600633621216,
+            "label": "Lanczos3 • изменение размера",
+            "peakFootprintBytes": 3287666192,
+            "progress": 0.4
+          },
+          {
+            "currentFootprintBytes": 219006896,
+            "elapsedSeconds": 3.558335065841675,
+            "label": "Резкость и квантование",
+            "peakFootprintBytes": 3287666192,
+            "progress": 0.7
+          },
+          {
+            "currentFootprintBytes": 223446960,
+            "elapsedSeconds": 3.579158067703247,
+            "label": "JPEG 4:4:4 • sRGB",
+            "peakFootprintBytes": 3287666192,
+            "progress": 0.82
+          },
+          {
+            "currentFootprintBytes": 234375112,
+            "elapsedSeconds": 3.600890040397644,
+            "label": "Безопасное сохранение",
+            "peakFootprintBytes": 3287666192,
+            "progress": 0.94
+          },
+          {
+            "currentFootprintBytes": 234522568,
+            "elapsedSeconds": 3.6030850410461426,
+            "label": "Готово",
+            "peakFootprintBytes": 3287666192,
+            "progress": 1
+          }
+        ],
+        [
+          {
+            "currentFootprintBytes": 234751944,
+            "elapsedSeconds": 1.9073486328125e-06,
+            "label": "Проверка исходника",
+            "peakFootprintBytes": 3287666192,
+            "progress": 0.03
+          },
+          {
+            "currentFootprintBytes": 234817504,
+            "elapsedSeconds": 0.009435892105102539,
+            "label": "Декодирование • Float32",
+            "peakFootprintBytes": 3287666192,
+            "progress": 0.12
+          },
+          {
+            "currentFootprintBytes": 1868517648,
+            "elapsedSeconds": 2.456262946128845,
+            "label": "Lanczos3 • изменение размера",
+            "peakFootprintBytes": 3500921680,
+            "progress": 0.4
+          },
+          {
+            "currentFootprintBytes": 235687008,
+            "elapsedSeconds": 3.478365898132324,
+            "label": "Резкость и квантование",
+            "peakFootprintBytes": 3500921680,
+            "progress": 0.7
+          },
+          {
+            "currentFootprintBytes": 235687008,
+            "elapsedSeconds": 3.49884295463562,
+            "label": "JPEG 4:4:4 • sRGB",
+            "peakFootprintBytes": 3500921680,
+            "progress": 0.82
+          },
+          {
+            "currentFootprintBytes": 235916384,
+            "elapsedSeconds": 3.518235921859741,
+            "label": "Безопасное сохранение",
+            "peakFootprintBytes": 3500921680,
+            "progress": 0.94
+          },
+          {
+            "currentFootprintBytes": 235932768,
+            "elapsedSeconds": 3.5198309421539307,
+            "label": "Готово",
+            "peakFootprintBytes": 3500921680,
+            "progress": 1
+          }
+        ],
+        [
+          {
+            "currentFootprintBytes": 235932744,
+            "elapsedSeconds": 2.0265579223632812e-06,
+            "label": "Проверка исходника",
+            "peakFootprintBytes": 3500921680,
+            "progress": 0.03
+          },
+          {
+            "currentFootprintBytes": 236014688,
+            "elapsedSeconds": 0.0076149702072143555,
+            "label": "Декодирование • Float32",
+            "peakFootprintBytes": 3500921680,
+            "progress": 0.12
+          },
+          {
+            "currentFootprintBytes": 1869714856,
+            "elapsedSeconds": 1.457685947418213,
+            "label": "Lanczos3 • изменение размера",
+            "peakFootprintBytes": 3502118888,
+            "progress": 0.4
+          },
+          {
+            "currentFootprintBytes": 236884216,
+            "elapsedSeconds": 2.344128966331482,
+            "label": "Резкость и квантование",
+            "peakFootprintBytes": 3502118888,
+            "progress": 0.7
+          },
+          {
+            "currentFootprintBytes": 236884216,
+            "elapsedSeconds": 2.364727020263672,
+            "label": "JPEG 4:4:4 • sRGB",
+            "peakFootprintBytes": 3502118888,
+            "progress": 0.82
+          },
+          {
+            "currentFootprintBytes": 237080824,
+            "elapsedSeconds": 2.3835500478744507,
+            "label": "Безопасное сохранение",
+            "peakFootprintBytes": 3502118888,
+            "progress": 0.94
+          },
+          {
+            "currentFootprintBytes": 237080824,
+            "elapsedSeconds": 2.3855350017547607,
+            "label": "Готово",
+            "peakFootprintBytes": 3502118888,
+            "progress": 1
+          }
+        ],
+        [
+          {
+            "currentFootprintBytes": 237113568,
+            "elapsedSeconds": 2.0265579223632812e-06,
+            "label": "Проверка исходника",
+            "peakFootprintBytes": 3502118888,
+            "progress": 0.03
+          },
+          {
+            "currentFootprintBytes": 237129976,
+            "elapsedSeconds": 0.008391022682189941,
+            "label": "Декодирование • Float32",
+            "peakFootprintBytes": 3502118888,
+            "progress": 0.12
+          },
+          {
+            "currentFootprintBytes": 1870846528,
+            "elapsedSeconds": 1.2871960401535034,
+            "label": "Lanczos3 • изменение размера",
+            "peakFootprintBytes": 3503250560,
+            "progress": 0.4
+          },
+          {
+            "currentFootprintBytes": 238015888,
+            "elapsedSeconds": 2.2632460594177246,
+            "label": "Резкость и квантование",
+            "peakFootprintBytes": 3503250560,
+            "progress": 0.7
+          },
+          {
+            "currentFootprintBytes": 238015888,
+            "elapsedSeconds": 2.2836560010910034,
+            "label": "JPEG 4:4:4 • sRGB",
+            "peakFootprintBytes": 3503250560,
+            "progress": 0.82
+          },
+          {
+            "currentFootprintBytes": 238556560,
+            "elapsedSeconds": 2.3023080825805664,
+            "label": "Безопасное сохранение",
+            "peakFootprintBytes": 3503250560,
+            "progress": 0.94
+          },
+          {
+            "currentFootprintBytes": 238589328,
+            "elapsedSeconds": 2.304236054420471,
+            "label": "Готово",
+            "peakFootprintBytes": 3503250560,
+            "progress": 1
+          }
+        ],
+        [
+          {
+            "currentFootprintBytes": 238638456,
+            "elapsedSeconds": 1.9073486328125e-06,
+            "label": "Проверка исходника",
+            "peakFootprintBytes": 3503250560,
+            "progress": 0.03
+          },
+          {
+            "currentFootprintBytes": 238654864,
+            "elapsedSeconds": 0.00786292552947998,
+            "label": "Декодирование • Float32",
+            "peakFootprintBytes": 3503250560,
+            "progress": 0.12
+          },
+          {
+            "currentFootprintBytes": 1872322264,
+            "elapsedSeconds": 2.358601927757263,
+            "label": "Lanczos3 • изменение размера",
+            "peakFootprintBytes": 3504726296,
+            "progress": 0.4
+          },
+          {
+            "currentFootprintBytes": 239491624,
+            "elapsedSeconds": 3.3566479682922363,
+            "label": "Резкость и квантование",
+            "peakFootprintBytes": 3504726296,
+            "progress": 0.7
+          },
+          {
+            "currentFootprintBytes": 239491624,
+            "elapsedSeconds": 3.377624988555908,
+            "label": "JPEG 4:4:4 • sRGB",
+            "peakFootprintBytes": 3504726296,
+            "progress": 0.82
+          },
+          {
+            "currentFootprintBytes": 239917608,
+            "elapsedSeconds": 3.3964959383010864,
+            "label": "Безопасное сохранение",
+            "peakFootprintBytes": 3504726296,
+            "progress": 0.94
+          },
+          {
+            "currentFootprintBytes": 239917608,
+            "elapsedSeconds": 3.3979629278182983,
+            "label": "Готово",
+            "peakFootprintBytes": 3504726296,
+            "progress": 1
+          }
+        ]
+      ]
+    },
+    {
+      "case": "adobe-o1-1440",
+      "exitCode": 0,
+      "completedRuns": 1,
+      "dimensions": [
+        1440,
+        1020
+      ],
+      "elapsedSeconds": [
+        3.221069097518921
+      ],
+      "completedPeakFootprintBytes": [
+        3287862776
+      ],
+      "observedPeakBytes": 3287862776,
+      "within4GiB": true,
+      "outputSHA256": [
+        "1c2f21f448774a1525dbd217d4d07a71de6a43746fa4c8470a034d029a7b78c6"
+      ],
+      "stageSamples": [
+        [
+          {
+            "currentFootprintBytes": 1737160,
+            "elapsedSeconds": 5.0067901611328125e-06,
+            "label": "Проверка исходника",
+            "peakFootprintBytes": 1737160,
+            "progress": 0.03
+          },
+          {
+            "currentFootprintBytes": 3195504,
+            "elapsedSeconds": 0.034950971603393555,
+            "label": "Декодирование • Float32",
+            "peakFootprintBytes": 3211912,
+            "progress": 0.12
+          },
+          {
+            "currentFootprintBytes": 1655458744,
+            "elapsedSeconds": 2.345057964324951,
+            "label": "Lanczos3 • изменение размера",
+            "peakFootprintBytes": 3287862776,
+            "progress": 0.4
+          },
+          {
+            "currentFootprintBytes": 219203480,
+            "elapsedSeconds": 3.1792489290237427,
+            "label": "Резкость и квантование",
+            "peakFootprintBytes": 3287862776,
+            "progress": 0.7
+          },
+          {
+            "currentFootprintBytes": 223659952,
+            "elapsedSeconds": 3.1999189853668213,
+            "label": "JPEG 4:4:4 • sRGB",
+            "peakFootprintBytes": 3287862776,
+            "progress": 0.82
+          },
+          {
+            "currentFootprintBytes": 234112944,
+            "elapsedSeconds": 3.2190799713134766,
+            "label": "Безопасное сохранение",
+            "peakFootprintBytes": 3287862776,
+            "progress": 0.94
+          },
+          {
+            "currentFootprintBytes": 234276784,
+            "elapsedSeconds": 3.221073031425476,
+            "label": "Готово",
+            "peakFootprintBytes": 3287862776,
+            "progress": 1
+          }
+        ]
+      ]
+    },
+    {
+      "case": "srgb-alpha-o1-1440",
+      "exitCode": 0,
+      "completedRuns": 1,
+      "dimensions": [
+        1440,
+        1020
+      ],
+      "elapsedSeconds": [
+        12.973760962486267
+      ],
+      "completedPeakFootprintBytes": [
+        3287698912
+      ],
+      "observedPeakBytes": 3287698912,
+      "within4GiB": true,
+      "outputSHA256": [
+        "a3cf09093c2c2e0bb8b7aea20007506b982424dde13b8aa97912687f3d5272f2"
+      ],
+      "stageSamples": [
+        [
+          {
+            "currentFootprintBytes": 1720776,
+            "elapsedSeconds": 4.0531158447265625e-06,
+            "label": "Проверка исходника",
+            "peakFootprintBytes": 1720776,
+            "progress": 0.03
+          },
+          {
+            "currentFootprintBytes": 3228248,
+            "elapsedSeconds": 0.008533000946044922,
+            "label": "Декодирование • Float32",
+            "peakFootprintBytes": 3244656,
+            "progress": 0.12
+          },
+          {
+            "currentFootprintBytes": 1655294880,
+            "elapsedSeconds": 8.845494985580444,
+            "label": "Lanczos3 • изменение размера",
+            "peakFootprintBytes": 3287698912,
+            "progress": 0.4
+          },
+          {
+            "currentFootprintBytes": 218646424,
+            "elapsedSeconds": 12.918583989143372,
+            "label": "Резкость и квантование",
+            "peakFootprintBytes": 3287698912,
+            "progress": 0.7
+          },
+          {
+            "currentFootprintBytes": 223086488,
+            "elapsedSeconds": 12.945080995559692,
+            "label": "JPEG 4:4:4 • sRGB",
+            "peakFootprintBytes": 3287698912,
+            "progress": 0.82
+          },
+          {
+            "currentFootprintBytes": 233441224,
+            "elapsedSeconds": 12.969470024108887,
+            "label": "Безопасное сохранение",
+            "peakFootprintBytes": 3287698912,
+            "progress": 0.94
+          },
+          {
+            "currentFootprintBytes": 233605064,
+            "elapsedSeconds": 12.973763942718506,
+            "label": "Готово",
+            "peakFootprintBytes": 3287698912,
+            "progress": 1
+          }
+        ]
+      ]
+    },
+    {
+      "case": "p3-o6-1440",
+      "exitCode": 0,
+      "completedRuns": 2,
+      "dimensions": [
+        1440,
+        2033
+      ],
+      "elapsedSeconds": [
+        15.214619040489197,
+        4.104419946670532
+      ],
+      "completedPeakFootprintBytes": [
+        3306246824,
+        3614251056
+      ],
+      "observedPeakBytes": 3614251056,
+      "within4GiB": true,
+      "outputSHA256": [
+        "8bb6c1f69a15a980c941e647f3171c8c23d5ed97038a3e8604933e4cd99ea5ce"
+      ],
+      "stageSamples": [
+        [
+          {
+            "currentFootprintBytes": 1720776,
+            "elapsedSeconds": 5.0067901611328125e-06,
+            "label": "Проверка исходника",
+            "peakFootprintBytes": 1720776,
+            "progress": 0.03
+          },
+          {
+            "currentFootprintBytes": 3244632,
+            "elapsedSeconds": 0.03926098346710205,
+            "label": "Декодирование • Float32",
+            "peakFootprintBytes": 3261040,
+            "progress": 0.12
+          },
+          {
+            "currentFootprintBytes": 1673055208,
+            "elapsedSeconds": 14.252472043037415,
+            "label": "Lanczos3 • изменение размера",
+            "peakFootprintBytes": 3306246824,
+            "progress": 0.4
+          },
+          {
+            "currentFootprintBytes": 317474808,
+            "elapsedSeconds": 15.136466026306152,
+            "label": "Резкость и квантование",
+            "peakFootprintBytes": 3306246824,
+            "progress": 0.7
+          },
+          {
+            "currentFootprintBytes": 326338576,
+            "elapsedSeconds": 15.177626013755798,
+            "label": "JPEG 4:4:4 • sRGB",
+            "peakFootprintBytes": 3306246824,
+            "progress": 0.82
+          },
+          {
+            "currentFootprintBytes": 346916880,
+            "elapsedSeconds": 15.212724089622498,
+            "label": "Безопасное сохранение",
+            "peakFootprintBytes": 3306246824,
+            "progress": 0.94
+          },
+          {
+            "currentFootprintBytes": 347047952,
+            "elapsedSeconds": 15.214623093605042,
+            "label": "Готово",
+            "peakFootprintBytes": 3306246824,
+            "progress": 1
+          }
+        ],
+        [
+          {
+            "currentFootprintBytes": 347277352,
+            "elapsedSeconds": 2.9802322387695312e-06,
+            "label": "Проверка исходника",
+            "peakFootprintBytes": 3306246824,
+            "progress": 0.03
+          },
+          {
+            "currentFootprintBytes": 347326504,
+            "elapsedSeconds": 0.005839943885803223,
+            "label": "Декодирование • Float32",
+            "peakFootprintBytes": 3306246824,
+            "progress": 0.12
+          },
+          {
+            "currentFootprintBytes": 1981059440,
+            "elapsedSeconds": 3.163167953491211,
+            "label": "Lanczos3 • изменение размера",
+            "peakFootprintBytes": 3614251056,
+            "progress": 0.4
+          },
+          {
+            "currentFootprintBytes": 348245184,
+            "elapsedSeconds": 4.025141000747681,
+            "label": "Резкость и квантование",
+            "peakFootprintBytes": 3614251056,
+            "progress": 0.7
+          },
+          {
+            "currentFootprintBytes": 348245184,
+            "elapsedSeconds": 4.06737494468689,
+            "label": "JPEG 4:4:4 • sRGB",
+            "peakFootprintBytes": 3614251056,
+            "progress": 0.82
+          },
+          {
+            "currentFootprintBytes": 348540096,
+            "elapsedSeconds": 4.102654933929443,
+            "label": "Безопасное сохранение",
+            "peakFootprintBytes": 3614251056,
+            "progress": 0.94
+          },
+          {
+            "currentFootprintBytes": 348556480,
+            "elapsedSeconds": 4.104420900344849,
+            "label": "Готово",
+            "peakFootprintBytes": 3614251056,
+            "progress": 1
+          }
+        ]
+      ]
+    }
+  ],
+  "fixtures": [
+    {
+      "name": "synthetic-102MP-AdobeRGB-RGBA16-o1.tiff",
+      "bytes": 816000768,
+      "sha256": "6808ffac5d2844f1fecce14e04fa0d192ec59c6c2ab633b1dbeee646ed9e8a20",
+      "width": 12000,
+      "height": 8500,
+      "pixels": 102000000,
+      "bitsPerComponent": 16
+    },
+    {
+      "name": "synthetic-102MP-P3-RGBA16-o1.tiff",
+      "bytes": 816000736,
+      "sha256": "7ab9aecff52a40a7499d0a9a12d43fa1eba4f514ea096ef2ffb2509adec30345",
+      "width": 12000,
+      "height": 8500,
+      "pixels": 102000000,
+      "bitsPerComponent": 16
+    },
+    {
+      "name": "synthetic-102MP-P3-RGBA16-o6.tiff",
+      "bytes": 816000736,
+      "sha256": "625722a9aceeda7db07673992d4dd4e9e66f80509cb5b970499e0d8c9c45682c",
+      "width": 12000,
+      "height": 8500,
+      "pixels": 102000000,
+      "bitsPerComponent": 16
+    },
+    {
+      "name": "synthetic-102MP-sRGB-RGBA16-alpha-o1.tiff",
+      "bytes": 816003344,
+      "sha256": "cd18ced468199cd74f0d69a7524fe1be81eb809bd7d5458a75332b040435e953",
+      "width": 12000,
+      "height": 8500,
+      "pixels": 102000000,
+      "bitsPerComponent": 16
+    }
+  ],
+  "decodedJPEGsChecked": 13,
+  "maximumRGB8Error": 2,
+  "RGB8Tolerance": 4,
+  "JPEGMarkerChecks": 13,
+  "normal32MPGuardVerified": true,
+  "cancellationVerified": true
+}
