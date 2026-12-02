@@ -1,0 +1,6 @@
+.build/
+.swiftpm/
+dist/
+.DS_Store
+*.xcuserstate
+Vendor/libjpeg-turbo-3.2.1/
