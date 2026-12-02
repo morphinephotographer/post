@@ -32,16 +32,16 @@ struct LightWorkspaceView:View {
             }.frame(maxWidth:.infinity,maxHeight:.infinity)
             Divider().overlay(.white.opacity(0.5))
             HStack(spacing:0) {
-                navigation("house.fill","Home",target:.home)
-                navigation("photo.stack","Queue",target:.queue)
+                navigation("house.fill",L("Home"),target:.home)
+                navigation("photo.stack",L("Queue"),target:.queue)
                 Button(action:compress) {
                     Image(systemName:"arrow.down.right.and.arrow.up.left").symbolEffect(.pulse,options:.repeating,isActive:model.isBusy && !reduceMotion).font(.system(size:25,weight:.medium)).foregroundStyle(.white).frame(width:68,height:68).background(.black,in:Circle()).shadow(color:.black.opacity(0.12),radius:14,y:8)
-                }.buttonStyle(.plain).frame(maxWidth:.infinity).disabled(model.invalidDraft).accessibilityLabel(model.isBusy ? "Compression in progress":"Start compression").help("Start compression")
+                }.buttonStyle(.plain).frame(maxWidth:.infinity).disabled(model.invalidDraft).accessibilityLabel(model.isBusy ? L("Compression in progress"):L("Start compression")).help(L("Start compression"))
                 Button {showSize.toggle()} label: {
-                    VStack(spacing:6) {Image(systemName:"aspectratio").font(.system(size:22,weight:.regular)).frame(width:28,height:28).padding(8).background(showSize ? Color(white:0.96):.white,in:RoundedRectangle(cornerRadius:14)).shadow(color:.black.opacity(0.12),radius:14,y:9);Text("Size").font(.system(size:11))}.foregroundStyle(showSize ? Color.black:Color(white:0.58)).frame(maxWidth:.infinity)
+                    VStack(spacing:6) {Image(systemName:"aspectratio").font(.system(size:22,weight:.regular)).frame(width:28,height:28).padding(8).background(showSize ? Color(white:0.96):.white,in:RoundedRectangle(cornerRadius:14)).shadow(color:.black.opacity(0.12),radius:14,y:9);Text(L("Size")).font(.system(size:11))}.foregroundStyle(showSize ? Color.black:Color(white:0.58)).frame(maxWidth:.infinity)
                 }.buttonStyle(.plain)
                     .anchorPreference(key:SizeButtonAnchor.self,value:.bounds) { $0 }
-                navigation("slider.horizontal.3","Settings",target:.settings)
+                navigation("slider.horizontal.3",L("Settings"),target:.settings)
             }.padding(.horizontal,16).padding(.top,14).padding(.bottom,20)
         }.frame(width:440,height:470).foregroundStyle(Color(white:0.08)).background {
             LinearGradient(colors:[.white,Color(white:0.94)],startPoint:.topLeading,endPoint:.bottomTrailing)
@@ -55,7 +55,7 @@ struct LightWorkspaceView:View {
                         Color.black.opacity(0.06).onTapGesture {showSize=false}
                         sizeMenu.clipShape(RoundedRectangle(cornerRadius:24))
                             .overlay(alignment:.topTrailing) {
-                                Button {showSize=false} label: {Image(systemName:"xmark").font(.system(size:12,weight:.medium)).frame(width:28,height:28)}.buttonStyle(.plain).padding(8).accessibilityLabel("Close photo width")
+                                Button {showSize=false} label: {Image(systemName:"xmark").font(.system(size:12,weight:.medium)).frame(width:28,height:28)}.buttonStyle(.plain).padding(8).accessibilityLabel(L("Close photo width"))
                             }
                             .overlay(alignment:.bottomLeading) {
                                 SizeMenuPointer().fill(Color(white:0.97)).frame(width:18,height:9)
@@ -70,7 +70,7 @@ struct LightWorkspaceView:View {
         }.clipShape(RoundedRectangle(cornerRadius:48)).preferredColorScheme(.light)
             .background(CompactWindowHost(simple:true))
             .onDrop(of:[UTType.fileURL],isTargeted:$targeted,perform:receive)
-            .alert("Photos skipped",isPresented:Binding(get:{model.importWarning != nil},set:{if !$0 {model.importWarning=nil}})) {
+            .alert(L("Photos skipped"),isPresented:Binding(get:{model.importWarning != nil},set:{if !$0 {model.importWarning=nil}})) {
                 Button("OK") {model.importWarning=nil}
             } message: {Text(model.importWarning ?? "")}
             .task(id:model.finished) {await model.refreshFileSizes()}
@@ -79,26 +79,26 @@ struct LightWorkspaceView:View {
     private var pageTitle:String {
         switch page {
         case .home:return "post."
-        case .queue:return "Queue"
-        case .resolution:return "Photo size"
-        case .settings:return "Settings"
-        case .advanced:return "Advanced settings"
+        case .queue:return L("Queue")
+        case .resolution:return L("Photo size")
+        case .settings:return L("Settings")
+        case .advanced:return L("Advanced settings")
         }
     }
     private var homeTitle:String {
-        if model.isBusy {return "Compressing photos"}
-        if model.workspace.queue.isEmpty {return "Drop your photos here"}
-        if model.waiting > 0 {return "Ready to compress"}
-        return model.finished == model.workspace.queue.count ? "Your photos are ready":"Processing finished"
+        if model.isBusy {return L("Compressing photos")}
+        if model.workspace.queue.isEmpty {return L("Drop your photos here")}
+        if model.waiting > 0 {return L("Ready to compress")}
+        return model.finished == model.workspace.queue.count ? L("Your photos are ready"):L("Processing finished")
     }
     private var homeCaption:String {
-        if model.isBusy {return "Drop more photos to add to this batch"}
-        if model.workspace.queue.isEmpty {return "Optimize your photos for Instagram."}
-        if model.waiting > 0 {return "\(model.waiting) photos waiting · \(model.settings.width) px"}
+        if model.isBusy {return L("Drop more photos to add to this batch")}
+        if model.workspace.queue.isEmpty {return L("Optimize your photos for Instagram.")}
+        if model.waiting > 0 {return String(format:L("%d photos waiting · %d px"),model.waiting,model.settings.width)}
         let failed=model.workspace.queue.count-model.finished
-        let summary=failed == 0 ? "\(model.finished) photos saved as JPEG":"\(model.finished) saved · \(failed) need attention in Queue"
+        let summary=failed == 0 ? String(format:L("%d photos saved as JPEG"),model.finished):String(format:L("%d saved · %d need attention in Queue"),model.finished,failed)
         guard original > 0 else {return summary}
-        let change=original >= exported ? String(format:"%.0f%% smaller",(1-Double(exported)/Double(original))*100):String(format:"%.0f%% larger",(Double(exported)/Double(original)-1)*100)
+        let change=original >= exported ? String(format:L("%.0f%% smaller"),(1-Double(exported)/Double(original))*100):String(format:L("%.0f%% larger"),(Double(exported)/Double(original)-1)*100)
         return "\(summary)\n\(size(original)) → \(size(exported)) · \(change)"
     }
     private var home:some View {
@@ -106,12 +106,12 @@ struct LightWorkspaceView:View {
             Button(action:model.chooseFiles) {
                 PhotoCompressionIllustration(row:previewRow,images:model.thumbnails,busy:model.isBusy,progress:active?.progress ?? 0,reduceMotion:reduceMotion)
                     .frame(width:220,height:166)
-            }.buttonStyle(.plain).accessibilityLabel("Add photos for compression")
+            }.buttonStyle(.plain).accessibilityLabel(L("Add photos for compression"))
             Text(homeTitle).font(.system(size:22,weight:.semibold)).tracking(-0.5)
             Text(homeCaption).font(.system(size:13)).foregroundStyle(.secondary).multilineTextAlignment(.center).lineLimit(2).frame(height:32,alignment:.top).padding(.horizontal,20)
             if model.isBusy {
                 ProgressView(value:model.workspace.overallProgress,total:1)
-                    .tint(.black).frame(width:260).accessibilityLabel("Overall photo processing")
+                    .tint(.black).frame(width:260).accessibilityLabel(L("Overall photo processing"))
                 Text("\(Int(model.workspace.overallProgress*100))%")
                     .font(.system(size:12,weight:.medium)).monospacedDigit()
             }
@@ -121,11 +121,11 @@ struct LightWorkspaceView:View {
                     let outputs=model.workspace.queue.compactMap {$0.result?.output}
                     NSWorkspace.shared.activateFileViewerSelecting(outputs)
                 } label: {
-                    Label("Open compressed photos",systemImage:"folder").font(.system(size:12,weight:.medium))
+                    Label(L("Open compressed photos"),systemImage:"folder").font(.system(size:12,weight:.medium))
                         .padding(.horizontal,15).padding(.vertical,8).background(.white,in:Capsule())
                 }.buttonStyle(.plain)
             }
-            if model.error != nil {Button("View error details") {page = .queue}.font(.caption).buttonStyle(.plain)}
+            if model.error != nil {Button(L("View error details")) {page = .queue}.font(.caption).buttonStyle(.plain)}
             }
         }.padding(.top,20).frame(maxWidth:.infinity,maxHeight:.infinity,alignment:.top)
             .background {HomeBackdropPattern()}
@@ -136,8 +136,8 @@ struct LightWorkspaceView:View {
             if model.workspace.queue.isEmpty {
                 VStack(spacing:7) {
                     queueIllustration
-                    Text("No photos in queue").font(.system(size:22,weight:.semibold)).tracking(-0.5)
-                    Text("Your next batch starts here.").font(.system(size:13)).foregroundStyle(.secondary)
+                    Text(L("No photos in queue")).font(.system(size:22,weight:.semibold)).tracking(-0.5)
+                    Text(L("Your next batch starts here.")).font(.system(size:13)).foregroundStyle(.secondary)
                         .frame(height:32,alignment:.top)
                 }.padding(.top,20).frame(maxWidth:.infinity,maxHeight:.infinity,alignment:.top)
             } else {
@@ -146,18 +146,18 @@ struct LightWorkspaceView:View {
                         ForEach(model.workspace.queue) {row in
                             QueueRow(row:row).padding(12).background(.white,in:RoundedRectangle(cornerRadius:20))
                         }
-                        Button("Add photos",action:model.chooseFiles).buttonStyle(.plain)
-                        if model.isBusy {Button("Cancel processing",action:model.cancelAll)}
+                        Button(L("Add photos"),action:model.chooseFiles).buttonStyle(.plain)
+                        if model.isBusy {Button(L("Cancel processing"),action:model.cancelAll)}
                     }.padding(.horizontal,24).padding(.top,20).padding(.bottom,12)
                 }
             }
             if !model.workspace.queue.isEmpty {
-                Button("Clear queue",role:.destructive,action:model.clearQueue)
+                Button(L("Clear queue"),role:.destructive,action:model.clearQueue)
                     .buttonStyle(.plain).font(.system(size:12,weight:.medium)).padding(8)
-                    .help("Cancel remaining work and clear the list. Saved photos stay on disk.")
+                    .help(L("Cancel remaining work and clear the list. Saved photos stay on disk."))
             }
             if let error=model.error {
-                Button("View error details") {showQueueError=true}.font(.caption).buttonStyle(.plain).help(error).padding(8)
+                Button(L("View error details")) {showQueueError=true}.font(.caption).buttonStyle(.plain).help(error).padding(8)
             }
         }.background(alignment:.top) {
             if !model.workspace.queue.isEmpty {
@@ -165,17 +165,17 @@ struct LightWorkspaceView:View {
                     .opacity(0.12).allowsHitTesting(false).accessibilityHidden(true)
             }
         }.background {HomeBackdropPattern()}
-            .alert("Details",isPresented:$showQueueError) {Button("OK",role:.cancel) {}} message: {Text(model.error ?? "")}
+            .alert(L("Details"),isPresented:$showQueueError) {Button("OK",role:.cancel) {}} message: {Text(model.error ?? "")}
     }
     private var queueIllustration:some View {
         Button(action:model.chooseFiles) {
             QueueIllustration().frame(width:220,height:166)
-        }.buttonStyle(.plain).accessibilityLabel("Add photos to queue")
+        }.buttonStyle(.plain).accessibilityLabel(L("Add photos to queue"))
     }
     private var sizeMenu:some View {
         VStack(alignment:.leading,spacing:12) {
-            Text("Photo width").font(.system(size:18,weight:.semibold)).tracking(-0.3)
-            Text("Choose the width of your JPEG photos.").font(.system(size:12)).foregroundStyle(.secondary)
+            Text(L("Photo width")).font(.system(size:18,weight:.semibold)).tracking(-0.3)
+            Text(L("Choose the width of your JPEG photos.")).font(.system(size:12)).foregroundStyle(.secondary)
             VStack(spacing:6) {
                 ForEach([1080,1440,3072],id:\.self) {width in
                     Button {var settings=model.settings;settings.width=width;model.commit(settings);showSize=false} label: {
@@ -183,7 +183,7 @@ struct LightWorkspaceView:View {
                             Image(systemName:"photo").font(.system(size:18)).foregroundStyle(.secondary)
                             VStack(alignment:.leading,spacing:2) {
                                 Text(verbatim:"\(width) px").font(.system(size:14,weight:.semibold))
-                                Text(width == 1080 ? "Recommended starting point":width == 1440 ? "Larger output":"Experimental").font(.system(size:11)).foregroundStyle(.secondary)
+                                Text(width == 1080 ? L("Recommended starting point"):width == 1440 ? L("Larger output"):L("Experimental")).font(.system(size:11)).foregroundStyle(.secondary)
                             }
                             Spacer()
                             Image(systemName:model.settings.width == width ? "checkmark.circle.fill":"circle").foregroundStyle(model.settings.width == width ? Color.black:Color.black.opacity(0.15))
@@ -203,14 +203,14 @@ struct LightWorkspaceView:View {
     }
     private var resolution:some View {
         VStack(spacing:16) {
-            Text("Choose the output width").font(.callout).foregroundStyle(.secondary)
+            Text(L("Choose the output width")).font(.callout).foregroundStyle(.secondary)
             ForEach([1080,1440,3072],id:\.self) {width in
                 Button {var settings=model.settings;settings.width=width;model.commit(settings)} label: {
                     HStack {Text(verbatim:"\(width) px");Spacer();if model.settings.width == width {Image(systemName:"checkmark")}}
                         .padding(14).background(.white,in:RoundedRectangle(cornerRadius:18))
                 }.buttonStyle(.plain)
             }
-            Text("3072 px is experimental.").font(.caption).foregroundStyle(.secondary)
+            Text(L("3072 px is experimental.")).font(.caption).foregroundStyle(.secondary)
         }.padding(28)
     }
     private func navigation(_ symbol:String,_ title:String,target:Page)->some View {

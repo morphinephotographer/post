@@ -21,6 +21,13 @@ import ServiceManagement
 
 // Left click toggles the workspace; right click retains app commands.
 @MainActor final class PostStatusItemController:NSObject {
+    static let dockHiddenKey = "hideDockIcon"
+    static func applyDockPreference() {
+        let visibleWindows = NSApp.windows.filter { $0.isVisible && $0.canBecomeKey }
+        NSApp.setActivationPolicy(UserDefaults.standard.bool(forKey:dockHiddenKey) ? .accessory:.regular)
+        // Changing activation policy can reorder windows; retain the visible workspace.
+        for window in visibleWindows {window.makeKeyAndOrderFront(nil)}
+    }
     private var item:NSStatusItem?
     private weak var window:NSWindow?
     private weak var model:AppModel?
@@ -32,7 +39,7 @@ import ServiceManagement
         let item=NSStatusBar.system.statusItem(withLength:NSStatusItem.squareLength)
         item.button?.image=NSImage(systemSymbolName:"photo.stack",accessibilityDescription:"post.")
         item.button?.image?.isTemplate=true
-        item.button?.toolTip="post. · Click to show/hide · Right-click for options"
+        item.button?.toolTip=L("post. · Click to show/hide · Right-click for options")
         item.button?.target=self;item.button?.action=#selector(clicked(_:))
         item.button?.sendAction(on:[.leftMouseUp,.rightMouseUp])
         self.item=item
@@ -54,25 +61,31 @@ import ServiceManagement
     private func showMenu() {
         loginItem?.refresh()
         let menu=NSMenu()
-        let show=menu.addItem(withTitle:"Open post.",action:#selector(showWindow),keyEquivalent:"");show.target=self
+        let show=menu.addItem(withTitle:L("Open post."),action:#selector(showWindow),keyEquivalent:"");show.target=self
         menu.addItem(.separator())
-        let launch=menu.addItem(withTitle:"Launch at login",action:#selector(toggleLogin),keyEquivalent:"");launch.target=self
+        let launch=menu.addItem(withTitle:L("Launch at login"),action:#selector(toggleLogin),keyEquivalent:"");launch.target=self
+        let dock=menu.addItem(withTitle:L("Show Dock icon"),action:#selector(toggleDock),keyEquivalent:"");dock.target=self
+        dock.state=UserDefaults.standard.bool(forKey:Self.dockHiddenKey) ? .off:.on
         launch.state=loginItem?.requested == true ? .on:.off
         if loginItem?.status == .requiresApproval {
-            let approval=menu.addItem(withTitle:"Approve in System Settings…",action:#selector(openLoginSettings),keyEquivalent:"");approval.target=self
+            let approval=menu.addItem(withTitle:L("Approve in System Settings…"),action:#selector(openLoginSettings),keyEquivalent:"");approval.target=self
         }
         if loginItem?.error != nil {
-            let error=menu.addItem(withTitle:"Login item error…",action:#selector(showLoginError),keyEquivalent:"");error.target=self
+            let error=menu.addItem(withTitle:L("Login item error…"),action:#selector(showLoginError),keyEquivalent:"");error.target=self
         }
         menu.addItem(.separator())
-        let quit=menu.addItem(withTitle:"Quit post.",action:#selector(quitApp),keyEquivalent:"q");quit.target=self
+        let quit=menu.addItem(withTitle:L("Quit post."),action:#selector(quitApp),keyEquivalent:"q");quit.target=self
         guard let button=item?.button else{return}
         menu.popUp(positioning:nil,at:NSPoint(x:0,y:button.bounds.minY),in:button)
+    }
+    @objc private func toggleDock() {
+        UserDefaults.standard.set(!UserDefaults.standard.bool(forKey:Self.dockHiddenKey),forKey:Self.dockHiddenKey)
+        Self.applyDockPreference()
     }
     @objc private func toggleLogin() {loginItem?.setEnabled(!(loginItem?.requested ?? false))}
     @objc private func openLoginSettings() {SMAppService.openSystemSettingsLoginItems()}
     @objc private func showLoginError() {
-        let alert=NSAlert();alert.messageText="Could not update launch at login";alert.informativeText=loginItem?.error ?? ""
+        let alert=NSAlert();alert.messageText=L("Could not update launch at login");alert.informativeText=loginItem?.error ?? ""
         NSApp.activate(ignoringOtherApps:true);alert.runModal()
     }
     @objc private func quitApp() {NSApp.terminate(nil)}

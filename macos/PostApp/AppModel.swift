@@ -62,12 +62,12 @@ import PostWorkspace
                 _=url.startAccessingSecurityScopedResource();scopedDestination=url;workspace.destination=url
                 if stale { try saveDestination(url) }
             }
-        } catch { self.error="Не удалось восстановить настройки/доступ: \(error.localizedDescription)";events.append(self.error!);persistenceReady=false }
+        } catch { self.error=L("Could not restore settings/access:")+" \(error.localizedDescription)";events.append(self.error!);persistenceReady=false }
     }
     var settings: ProcessingSettings { workspace.defaults.settings }
     var waiting: Int { workspace.queue.filter { $0.status == .pending }.count }
     var finished: Int { workspace.queue.filter { $0.status == .completed }.count }
-    var presetName: String { workspace.defaults.presets.first(where:{$0.id==workspace.defaults.selectedPreset})?.name ?? "Свои настройки" }
+    var presetName: String { workspace.defaults.presets.first(where:{$0.id==workspace.defaults.selectedPreset})?.name ?? L("Custom settings") }
     func report(_ text: String) { error=text;events.insert(text,at:0);if events.count>500 {events.removeLast()} }
     func binding<T>(_ path: WritableKeyPath<ProcessingSettings,T>) -> Binding<T> {
         Binding(get:{ self.settings[keyPath:path] },set:{ value in var next=self.settings;next[keyPath:path]=value;self.commit(next) })
@@ -88,11 +88,11 @@ import PostWorkspace
     }
     func chooseFiles() {
         let p=NSOpenPanel();p.canChooseDirectories=false;p.allowsMultipleSelection=true
-        p.allowedContentTypes=[.jpeg,.tiff,.png,.heic];p.message="Выберите SDR-фотографии. Оригиналы останутся без изменений."
+        p.allowedContentTypes=[.jpeg,.tiff,.png,.heic];p.message=L("Choose SDR photos. Originals remain unchanged.")
         if p.runModal() == .OK { add(p.urls) }
     }
     func chooseDestination() {
-        let p=NSOpenPanel();p.canChooseDirectories=true;p.canChooseFiles=false;p.canCreateDirectories=true;p.prompt="Выбрать";p.message="Папка для готовых JPEG"
+        let p=NSOpenPanel();p.canChooseDirectories=true;p.canChooseFiles=false;p.canCreateDirectories=true;p.prompt=L("Choose");p.message=L("Folder for prepared JPEGs")
         if p.runModal() == .OK,let url=p.url {
             do {try saveDestination(url);scopedDestination?.stopAccessingSecurityScopedResource();_=url.startAccessingSecurityScopedResource();scopedDestination=url;workspace.destination=url;workspace.exportBesideSources=false;UserDefaults.standard.set(false,forKey:"exportBesideSources");error=nil
             } catch {report(error.localizedDescription)}
@@ -106,20 +106,20 @@ import PostWorkspace
     func add(_ urls: [URL]) {
         let files=urls.filter { $0.isFileURL }
         guard !files.isEmpty else {return}
-        guard workspace.queue.count+files.count<=1000 else {report("За одну сессию можно добавить до 1000 файлов. Очистите завершённые записи.");return}
+        guard workspace.queue.count+files.count<=1000 else {report(L("Add up to 1000 files per session. Clear completed entries."));return}
         let continueBatch=worker != nil
         let ids=workspace.add(files)
         if !workspace.skippedSources.isEmpty {
             let names=workspace.skippedSources.map(\.lastPathComponent).joined(separator:", ")
-            importWarning="Уже обработаны или добавлены — пропущено: \(names)"
+            importWarning=L("Already processed or queued — skipped:")+" \(names)"
             events.insert(importWarning!,at:0)
         }
         if continueBatch && !ids.isEmpty {submit(ids)}
     }
     func exportPending() { submit(workspace.queue.filter{$0.status == .pending}.map(\.id)) }
     private func submit(_ ids: [UUID]) {
-        guard !invalidDraft else {report("Исправьте поле seed в Pro перед экспортом.");return}
-        guard persistenceReady else {report("Настройки не восстановлены. Сохраните корректные параметры в Basic/Pro перед экспортом.");return}
+        guard !invalidDraft else {report(L("Fix the seed field in Pro before exporting."));return}
+        guard persistenceReady else {report(L("Settings could not be restored. Save valid settings in Basic/Pro before exporting."));return}
         do {try workspace.submit(ids);error=nil;startWorker()} catch {for i in workspace.queue.indices where ids.contains(workspace.queue[i].id) && workspace.queue[i].status == .pending {workspace.queue[i].message=error.localizedDescription};report(error.localizedDescription);feedback=error.localizedDescription}
     }
     func reapply() {do {try workspace.reapplyToWaiting()} catch {report(error.localizedDescription)}}
@@ -131,7 +131,7 @@ import PostWorkspace
     func cancel(_ id: UUID) {
         guard let i=workspace.queue.firstIndex(where:{$0.id==id}) else{return}
         if workspace.queue[i].status == .processing {activeToken?.cancel()}
-        else if [.pending,.submitted].contains(workspace.queue[i].status) {workspace.queue[i].status = .cancelled;workspace.queue[i].message="Отменено"}
+        else if [.pending,.submitted].contains(workspace.queue[i].status) {workspace.queue[i].status = .cancelled;workspace.queue[i].message=L("Cancelled")}
     }
     func cancelAll() {for row in workspace.queue where [.pending,.submitted,.processing].contains(row.status) {cancel(row.id)}}
     func clearQueue() {
@@ -173,7 +173,7 @@ import PostWorkspace
                         workspace.recordCompletion(source:request.source,output:output.output)
                         UserDefaults.standard.set(workspace.processedFiles,forKey:"processedFiles-v1")
                         workspace.queue[i].status = .completed;workspace.queue[i].progress=1;workspace.queue[i].result=output
-                        workspace.queue[i].message="\(output.manifest.width) × \(output.manifest.height) · готово"
+                        workspace.queue[i].message="\(output.manifest.width) × \(output.manifest.height) · \(L("Done"))"
                         let text="\(request.source.lastPathComponent) → \(output.output.lastPathComponent)"
                         events.insert(text,at:0);feedback=text
                         for warning in output.manifest.warnings {events.insert("\(request.source.lastPathComponent): \(warning)",at:0)}
@@ -181,7 +181,7 @@ import PostWorkspace
                     case .failure(let failure):
                         let cancelled=failure is CancellationError
                         workspace.queue[i].status=cancelled ? .cancelled : .failed
-                        workspace.queue[i].message=cancelled ? "Отменено" : failure.localizedDescription
+                        workspace.queue[i].message=cancelled ? L("Cancelled") : failure.localizedDescription
                         report("\(request.source.lastPathComponent): \(workspace.queue[i].message)")
                     }
                 }

@@ -11,7 +11,7 @@ struct SettingsControls: View {
     var body: some View {
         VStack(alignment:.leading,spacing:20) {
             section("НАСТРОЙКИ") {
-                PostSettingMenu(title:"Пресет",selection:Binding(get:{model.workspace.defaults.selectedPreset},set:model.applyPreset),choices:[PostSettingChoice<UUID?>(value:nil,title:"Свои настройки")]+model.workspace.defaults.presets.map {.init(value:Optional($0.id),title:$0.name)})
+                PostSettingMenu(title:"Пресет",selection:Binding(get:{model.workspace.defaults.selectedPreset},set:model.applyPreset),choices:[PostSettingChoice<UUID?>(value:nil,title:L("Custom settings"))]+model.workspace.defaults.presets.map {.init(value:Optional($0.id),title:$0.name)})
                 Button("Сохранить пресет…"){showingSave=true}.font(.caption).buttonStyle(.borderless)
             }
             section("РАЗМЕР") {
@@ -93,7 +93,7 @@ struct PostWindowHeader:View {
     var body:some View {
         HStack {
             if let back {
-                Button(action:back) {Label("Back",systemImage:"chevron.left").font(.system(size:13,weight:.regular)).padding(.horizontal,14).frame(height:42)}.buttonStyle(.plain)
+                Button(action:back) {Label(L("Back"),systemImage:"chevron.left").font(.system(size:13,weight:.regular)).padding(.horizontal,14).frame(height:42)}.buttonStyle(.plain)
                     .background(.white,in:Capsule()).shadow(color:.black.opacity(0.12),radius:14,y:9)
             } else {
                 NativeWindowControls().frame(width:30,height:30).padding(6).background(.white,in:Capsule()).shadow(color:.black.opacity(0.12),radius:14,y:9)
@@ -105,7 +105,7 @@ struct PostWindowHeader:View {
                 } else {
                     Text(title).font(.system(size:13,weight:.regular))
                         .foregroundStyle(Color(white:0.26))
-                        .padding(.horizontal,16).frame(minWidth:84,maxWidth:(title == "Queue" || title == "Settings") ? 84:nil,minHeight:42,maxHeight:42)
+                        .padding(.horizontal,16).frame(minWidth:84,maxWidth:(title == L("Queue") || title == L("Settings")) ? (AppLanguage.current == "en" ? 84:112):nil,minHeight:42,maxHeight:42)
                         .background(.white,in:Capsule())
                         .shadow(color:.black.opacity(0.12),radius:14,y:9)
                 }
@@ -144,7 +144,7 @@ struct PostSettingMenu<Value:Hashable>:View {
     var body:some View {
         Button {expanded.toggle()} label: {
             HStack(spacing:8) {
-                Text(choices.first(where:{$0.value == selection})?.title ?? "Choose…").lineLimit(1)
+                Text(choices.first(where:{$0.value == selection})?.title ?? L("Choose…")).lineLimit(1)
                 Spacer(minLength:4)
                 Image(systemName:"chevron.down").font(.system(size:10,weight:.medium)).foregroundStyle(.secondary)
             }.font(.system(size:12,weight:.regular)).padding(.horizontal,12).frame(height:30)
@@ -186,9 +186,9 @@ struct LightSettingsPanel:View {
     var body:some View {
         VStack(alignment:.leading,spacing:8) {
             HStack {
-                Text("Recommended settings").font(.system(size:14,weight:.medium))
+                Text(L("Recommended settings")).font(.system(size:14,weight:.medium))
                 Spacer(minLength:4)
-                Button(recommended ? "Applied":"Apply") {
+                Button(recommended ? L("Applied"):L("Apply")) {
                     var settings=model.settings
                     settings.width=1080;settings.quality=99;settings.composition = .preserve;settings.sharpenAmount=0
                     model.commit(settings)
@@ -196,48 +196,48 @@ struct LightSettingsPanel:View {
             }
             Grid(alignment:.leading,horizontalSpacing:12,verticalSpacing:hasRatio ? 4:7) {
                 GridRow {
-                    label("Export folder")
+                    label(L("Export folder"))
                     Button {model.chooseDestination()} label: {
-                        HStack(spacing:7) {Image(systemName:"folder");Text(model.workspace.exportBesideSources ? "Beside originals":model.workspace.destination?.lastPathComponent ?? "Choose folder…").lineLimit(1).truncationMode(.middle);Spacer(minLength:0)}
+                        HStack(spacing:7) {Image(systemName:"folder");Text(model.workspace.exportBesideSources ? L("Beside originals"):model.workspace.destination?.lastPathComponent ?? L("Choose folder…")).lineLimit(1).truncationMode(.middle);Spacer(minLength:0)}
                             .font(.system(size:12,weight:.regular)).padding(.horizontal,12).frame(height:30)
                             .background(Color(white:0.955),in:RoundedRectangle(cornerRadius:10))
-                    }.buttonStyle(.plain).help(model.workspace.exportBesideSources ? "A post. folder beside each original":model.workspace.destination?.path ?? "Choose export folder")
-                        .contextMenu {Button("Beside originals · post. folder",action:model.useSourceFolders);Button("Choose another folder…",action:model.chooseDestination)}
+                    }.buttonStyle(.plain).help(model.workspace.exportBesideSources ? L("A post. folder beside each original"):model.workspace.destination?.path ?? L("Choose export folder"))
+                        .contextMenu {Button(L("Beside originals · post. folder"),action:model.useSourceFolders);Button(L("Choose another folder…"),action:model.chooseDestination)}
                 }
                 GridRow {
-                    label("Photo width")
+                    label(L("Photo width"))
                     if let onChooseWidth {
                         Button(action:onChooseWidth) {
                             HStack {Text(verbatim:"\(model.settings.width) px");Spacer();Image(systemName:"chevron.down").font(.system(size:10,weight:.medium))}
                                 .font(.system(size:12,weight:.regular)).padding(.horizontal,12).frame(height:30)
                                 .background(Color(white:0.955),in:RoundedRectangle(cornerRadius:10))
-                        }.buttonStyle(.plain).accessibilityLabel("Photo width").help(model.settings.width == 3072 ? "3072 px · Experimental":"Choose photo width")
+                        }.buttonStyle(.plain).accessibilityLabel(L("Photo width")).help(model.settings.width == 3072 ? L("3072 px · Experimental"):L("Choose photo width"))
                     } else {
-                    PostSettingMenu(title:"Photo width",selection:model.binding(\.width),choices:[.init(value:1080,title:"1080 px",detail:"Recommended starting point"),.init(value:1440,title:"1440 px"),.init(value:3072,title:"3072 px",detail:"Experimental")])
+                    PostSettingMenu(title:L("Photo width"),selection:model.binding(\.width),choices:[.init(value:1080,title:"1080 px",detail:L("Recommended starting point")),.init(value:1440,title:"1440 px"),.init(value:3072,title:"3072 px",detail:L("Experimental"))])
                     }
                 }
                 GridRow {
-                    label("JPEG quality")
-                    HStack(spacing:8) {PostQualitySlider(value:model.binding(\.quality)).accessibilityLabel("JPEG quality");Text("\(model.settings.quality)%").font(.system(size:12,weight:.regular)).monospacedDigit().frame(width:36,alignment:.trailing)}.frame(height:30)
+                    label(L("JPEG quality"))
+                    HStack(spacing:8) {PostQualitySlider(value:model.binding(\.quality)).accessibilityLabel(L("JPEG quality"));Text("\(model.settings.quality)%").font(.system(size:12,weight:.regular)).monospacedDigit().frame(width:36,alignment:.trailing)}.frame(height:30)
                 }
                 GridRow {
-                    label("Composition")
-                    PostSettingMenu(title:"Composition",selection:model.binding(\.composition),choices:[.init(value:.preserve,title:"Preserve original"),.init(value:.crop,title:"Crop"),.init(value:.pad,title:"Add borders")])
+                    label(L("Composition"))
+                    PostSettingMenu(title:L("Composition"),selection:model.binding(\.composition),choices:[.init(value:.preserve,title:L("Preserve original")),.init(value:.crop,title:L("Crop")),.init(value:.pad,title:L("Add borders"))])
                 }
                 if hasRatio {
-                    GridRow {label("Ratio");PostSettingMenu(title:"Ratio",selection:model.binding(\.ratio),choices:PhotoRatio.allCases.map {.init(value:$0,title:$0.rawValue)})}
+                    GridRow {label(L("Ratio"));PostSettingMenu(title:L("Ratio"),selection:model.binding(\.ratio),choices:PhotoRatio.allCases.map {.init(value:$0,title:$0.rawValue)})}
                 }
                 GridRow {
-                    label("Sharpening")
-                    Toggle("Output sharpening",isOn:Binding(get:{model.settings.sharpenAmount>0},set:{var s=model.settings;s.sharpenAmount=$0 ? 0.25:0;model.commit(s)})).labelsHidden().accessibilityLabel("Output sharpening").frame(height:30)
+                    label(L("Sharpening"))
+                    Toggle(L("Output sharpening"),isOn:Binding(get:{model.settings.sharpenAmount>0},set:{var s=model.settings;s.sharpenAmount=$0 ? 0.25:0;model.commit(s)})).labelsHidden().accessibilityLabel(L("Output sharpening")).frame(height:30)
                 }
             }.toggleStyle(.switch).controlSize(.small)
-            if !hasRatio {Text("1080 px · 99% · Preserve · Sharpening off").font(.system(size:10)).foregroundStyle(.secondary)
-                .help("Recommended local starting point. Instagram results have not been calibrated. Advanced settings are preserved when applying this set.")}
+            if !hasRatio {Text(L("1080 px · 99% · Preserve · Sharpening off")).font(.system(size:10)).foregroundStyle(.secondary)
+                .help(L("Recommended local starting point. Instagram results have not been calibrated. Advanced settings are preserved when applying this set."))}
             if let onAdvanced {
                 Button(action:onAdvanced) {
                     HStack {
-                        Text("Advanced settings")
+                        Text(L("Advanced settings"))
                         Spacer()
                         Image(systemName:"arrow.up.right").font(.system(size:10,weight:.medium))
                     }.font(.system(size:12,weight:.regular)).foregroundStyle(Color(white:0.26))
@@ -252,10 +252,10 @@ struct LightSettingsPanel:View {
 struct SettingsView:View {
     @State private var advanced=false
     var body:some View {
-        PostSecondaryWindow(title:advanced ? "Advanced settings":"Settings") {
+        PostSecondaryWindow(title:advanced ? L("Advanced settings"):L("Settings")) {
             if advanced {
                 VStack(alignment:.leading,spacing:10) {
-                    Button("Back to settings") {advanced=false}.buttonStyle(.plain)
+                    Button(L("Back to settings")) {advanced=false}.buttonStyle(.plain)
                     ScrollView {CompactAdvancedSettingsPanel()}
                 }.padding(24)
             } else {
@@ -280,9 +280,9 @@ struct ResultsView: View {
                             Spacer()
                             if let result = row.result {
                                 Button("Finder") { model.reveal(result.output) }
-                                Button("Манифест…") { model.saveManifest(row) }
+                                Button(L("Manifest…")) { model.saveManifest(row) }
                             } else if row.status == .failed || row.status == .cancelled {
-                                Button("Повторить") { model.retry(row.id) }
+                                Button(L("Retry")) { model.retry(row.id) }
                             }
                         }
                         Text(row.message).font(.caption).foregroundStyle(.secondary)
@@ -291,7 +291,7 @@ struct ResultsView: View {
             }
                 }
             if !model.events.isEmpty {
-                Text("Журнал").font(.headline)
+                Text(L("Log")).font(.headline)
                 ScrollView {
                     Text(model.events.joined(separator: "\n\n"))
                         .font(.caption).textSelection(.enabled)

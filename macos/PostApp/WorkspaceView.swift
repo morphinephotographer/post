@@ -54,7 +54,7 @@ struct WorkspaceView: View {
                         Text(verbatim:"\(width)px").font(.system(size:16,weight:.medium)).padding(.horizontal,10).padding(.vertical,8)
                             .background(model.settings.width == width ? Color.primary.opacity(0.06):.clear,in:Capsule())
                     }.buttonStyle(.plain).foregroundStyle(model.settings.width == width ? .primary:.secondary)
-                        .help(width == 3072 ? "3072 px · Experimental":"Output width")
+                        .help(width == 3072 ? L("3072 px · Experimental"):"Output width")
                 }
             }
             ZStack {
@@ -63,11 +63,11 @@ struct WorkspaceView: View {
                         HStack {
                             Text(model.workspace.queue.last?.source.lastPathComponent ?? "Original photos").font(.system(size:14,weight:.medium)).foregroundStyle(.secondary).lineLimit(1)
                             Spacer()
-                            Button(action:model.chooseFiles) {Image(systemName:"plus")}.buttonStyle(.plain).accessibilityLabel("Add photos")
+                            Button(action:model.chooseFiles) {Image(systemName:"plus")}.buttonStyle(.plain).accessibilityLabel(L("Add photos"))
                         }
                         HStack {
                             if model.workspace.queue.isEmpty {
-                                Button(action:model.chooseFiles) {VStack(spacing:7) {Image(systemName:"photo.on.rectangle.angled").font(.title2);Text(hovering ? "Drop here":"Add photos").font(.caption)}.frame(width:130,height:60)}.buttonStyle(.plain).foregroundStyle(.secondary)
+                                Button(action:model.chooseFiles) {VStack(spacing:7) {Image(systemName:"photo.on.rectangle.angled").font(.title2);Text(hovering ? "Drop here":L("Add photos")).font(.caption)}.frame(width:130,height:60)}.buttonStyle(.plain).foregroundStyle(.secondary)
                             } else {Color.clear.frame(width:140,height:60)}
                             Spacer()
                             VStack(alignment:.trailing,spacing:8) {
@@ -104,7 +104,7 @@ struct WorkspaceView: View {
                     .foregroundStyle(scheme == .dark ? .black:.white).background(scheme == .dark ? Color.white:Color.black,in:Capsule())
             }.buttonStyle(.plain).disabled(model.waiting == 0 || model.invalidDraft)
             HStack {
-                Button {miniSettings=true} label: {Label("Settings",systemImage:"slider.horizontal.2.square")}
+                Button {miniSettings=true} label: {Label(L("Settings"),systemImage:"slider.horizontal.2.square")}
                 Spacer()
                 if let error=model.error {Button("View error") {miniSettings=true}.help(error)}
                 else {Text("Local photo compression").foregroundStyle(.secondary)}
@@ -116,7 +116,7 @@ struct WorkspaceView: View {
                     VStack(alignment:.leading,spacing:16) {
                         HStack {Text("Compression settings").font(.headline);Spacer();Button("Done") {miniSettings=false}}
                         SettingsControls(pro:true)
-                        Button(action:model.chooseDestination) {Label(model.workspace.destination?.lastPathComponent ?? "Choose export folder",systemImage:"folder")}
+                        Button(action:model.chooseDestination) {Label(model.workspace.destination?.lastPathComponent ?? L("Choose export folder"),systemImage:"folder")}
                         if let error=model.error {Text(error).font(.caption).foregroundStyle(.red).textSelection(.enabled)}
                     }.padding(18)
                 }.frame(width:340,height:440)
@@ -220,17 +220,17 @@ struct WorkspaceView: View {
             }.background(milk.opacity(reduceTransparency ? 1:0.30),in:RoundedRectangle(cornerRadius:28)).overlay(RoundedRectangle(cornerRadius:28).stroke(edge,lineWidth:1)).shadow(color:.black.opacity(0.025),radius:18,y:12)
             Spacer(minLength:12)
             HStack {
-                nav("house","Home") { showExport=false };Spacer()
-                nav("slider.horizontal.2.square","Export") { showExport=true };Spacer()
+                nav("house",L("Home")) { showExport=false };Spacer()
+                nav("slider.horizontal.2.square",L("Export")) { showExport=true };Spacer()
                 nav("photo.stack","Photos") {processingOnly=false;showQueue=true}
                 Spacer()
                 Button(action:model.exportPending) {
-                    Text("Export").font(.system(size:19,weight:.medium)).frame(width:128,height:64)
+                    Text(L("Export")).font(.system(size:19,weight:.medium)).frame(width:128,height:64)
                         .background(LinearGradient(colors:[milk,milk.opacity(0.4)],startPoint:.topLeading,endPoint:.bottomTrailing),in:Capsule())
                         .overlay(Capsule().stroke(edge)).shadow(color:.black.opacity(0.08),radius:14,y:6)
                 }.buttonStyle(.plain).disabled(model.waiting == 0 || model.invalidDraft).accessibilityLabel("Export photos")
             }.padding(.horizontal,0)
-            if let error=model.error { Button {showQueue=true} label: {Label("View error details",systemImage:"exclamationmark.circle").font(.caption)}.buttonStyle(.plain).foregroundStyle(.red).help(error).padding(.top,8) }
+            if let error=model.error { Button {showQueue=true} label: {Label(L("View error details"),systemImage:"exclamationmark.circle").font(.caption)}.buttonStyle(.plain).foregroundStyle(.red).help(error).padding(.top,8) }
         }.padding(18).foregroundStyle(ink)
             .frame(maxWidth:.infinity,maxHeight:.infinity,alignment:.top)
             .background(windowSurface)
@@ -274,12 +274,12 @@ struct WorkspaceView: View {
             HStack {Text(processingOnly ? "Processing · \(model.workspace.queue.filter { [.submitted,.processing].contains($0.status) }.count)":"Photos · \(model.workspace.queue.count)").font(.title2.weight(.semibold));Spacer();Button("Done") {showQueue=false}}
             ScrollView {LazyVStack(alignment:.leading,spacing:12) {if let error=model.error {Text(error).font(.caption).foregroundStyle(.red).textSelection(.enabled)};ForEach(model.workspace.queue.filter { !processingOnly || [.submitted,.processing].contains($0.status) }) {row in QueueRow(row:row)}
                 if processingOnly && !model.workspace.queue.contains(where:{[.submitted,.processing].contains($0.status)}) {Text("No photos processing").foregroundStyle(.secondary).padding(.vertical,20)}}}
-            HStack {Button("Add photos",action:model.chooseFiles);Spacer();Button("Export",action:model.exportPending).disabled(model.waiting == 0 || model.invalidDraft)}
+            HStack {Button(L("Add photos"),action:model.chooseFiles);Spacer();Button(L("Export"),action:model.exportPending).disabled(model.waiting == 0 || model.invalidDraft)}
         }.padding(20).padding(.top,58).background(windowSurface)
     }
     private var compactExport:some View {
         VStack(spacing:12) {
-            HStack {Text("Export").font(.title2.weight(.semibold));Spacer();Button("Done") {showExport=false}.keyboardShortcut(.cancelAction)}
+            HStack {Text(L("Export")).font(.title2.weight(.semibold));Spacer();Button("Done") {showExport=false}.keyboardShortcut(.cancelAction)}
             ScrollView {
                 VStack(alignment:.leading,spacing:18) {
                     SettingsControls(pro:model.workspace.mode == .pro)
@@ -289,13 +289,13 @@ struct WorkspaceView: View {
             HStack {
                 Button(action:model.chooseDestination) {Label(model.workspace.destination?.lastPathComponent ?? "Choose folder",systemImage:"folder")}.lineLimit(1)
                 Spacer()
-                if model.isBusy {Button("Cancel",action:model.cancelAll)}
-                Button("Export",action:model.exportPending).disabled(model.waiting == 0 || model.invalidDraft)
+                if model.isBusy {Button(L("Cancel"),action:model.cancelAll)}
+                Button(L("Export"),action:model.exportPending).disabled(model.waiting == 0 || model.invalidDraft)
             }
         }.padding(20).padding(.top,58).background(windowSurface)
     }
     private func nav(_ symbol:String,_ title:String,action:@escaping ()->Void)->some View {
-        Button(action:action) {VStack(spacing:8) {Image(systemName:symbol).font(.system(size:25,weight:.light));Text(title).font(.caption)}}.buttonStyle(.plain).foregroundStyle(title == "Home" ? ink:Color.secondary).frame(width:60)
+        Button(action:action) {VStack(spacing:8) {Image(systemName:symbol).font(.system(size:25,weight:.light));Text(title).font(.caption)}}.buttonStyle(.plain).foregroundStyle(title == L("Home") ? ink:Color.secondary).frame(width:60)
     }
     private var detailed: some View {
         VStack(spacing:0) {
@@ -321,7 +321,7 @@ struct WorkspaceView: View {
                         Text("\(model.workspace.queue.count)").font(.caption.monospacedDigit()).foregroundStyle(.secondary)
                         Spacer()
                         Button(action:model.chooseFiles){Image(systemName:"plus")}.buttonStyle(.borderless).help("Добавить фотографии (⌘O)")
-                        Menu {Button("Очистить завершённые",action:model.clearFinished);Button("Применить текущие настройки к ожидающим",action:model.reapply)}label:{Image(systemName:"ellipsis")}.menuStyle(.borderlessButton).fixedSize()
+                        Menu {Button(L("Clear completed"),action:model.clearFinished);Button("Применить текущие настройки к ожидающим",action:model.reapply)}label:{Image(systemName:"ellipsis")}.menuStyle(.borderlessButton).fixedSize()
                     }.padding(18)
                     Divider()
                     if model.workspace.queue.isEmpty {emptyQueue}

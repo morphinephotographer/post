@@ -12,7 +12,7 @@ struct PostQualitySlider:NSViewRepresentable {
         slider.isContinuous=true
         slider.target=context.coordinator
         slider.action=#selector(Coordinator.changed(_:))
-        slider.setAccessibilityLabel("JPEG quality")
+        slider.setAccessibilityLabel(L("JPEG quality"))
         return slider
     }
     func updateNSView(_ slider:NSSlider,context:Context) {

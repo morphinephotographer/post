@@ -16,7 +16,7 @@ import PostWorkspace
         }.windowStyle(.hiddenTitleBar).defaultSize(width:480,height:600).windowResizability(.contentSize)
             .commands { PostCommands(model:model) }
         Settings { SettingsView().environmentObject(model) }
-        Window("Результаты сессии",id:"results") { PostSecondaryWindow(title:"Session results") { ResultsView() }.environmentObject(model) }
+        Window(L("Session results"),id:"results") { PostSecondaryWindow(title:L("Session results")) { ResultsView() }.environmentObject(model) }
     }
 }
 @MainActor final class AppDelegate: NSObject,NSApplicationDelegate {
@@ -38,7 +38,7 @@ import PostWorkspace
            let icon = NSImage(contentsOf: iconURL) {
             NSApp.applicationIconImage = icon
         }
-        NSApp.setActivationPolicy(.regular);NSApp.activate(ignoringOtherApps:true)}
+        PostStatusItemController.applyDockPreference();NSApp.activate(ignoringOtherApps:true)}
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication)->Bool {false}
 }
 struct PostCommands: Commands {
@@ -46,20 +46,20 @@ struct PostCommands: Commands {
     @Environment(\.openWindow) var openWindow
     var body: some Commands {
         CommandGroup(replacing:.appTermination) {
-            Button("Quit post.") {NSApp.terminate(nil)}.keyboardShortcut("q")
+            Button(L("Quit post.")) {NSApp.terminate(nil)}.keyboardShortcut("q")
         }
-        CommandGroup(replacing:.newItem) {Button("Добавить фотографии…",action:model.chooseFiles).keyboardShortcut("o")}
-        CommandMenu("Режим") {
+        CommandGroup(replacing:.newItem) {Button(L("Add photos…"),action:model.chooseFiles).keyboardShortcut("o")}
+        CommandMenu(L("Mode")) {
             ForEach(Array(PostWorkspace.PresentationMode.allCases.enumerated()),id:\.element) { i,mode in
                 Button {model.changeMode(mode)} label: {if model.workspace.mode==mode {Label(mode.rawValue,systemImage:"checkmark")}else{Text(mode.rawValue)}}.keyboardShortcut(KeyEquivalent(Character("\(i+1)")),modifiers:[.command,.option])
             }
         }
-        CommandMenu("Экспорт") {
-            Button("Экспортировать очередь",action:model.exportPending).keyboardShortcut("e").disabled(model.waiting==0)
-            Button("Отменить обработку",action:model.cancelAll).keyboardShortcut(".")
+        CommandMenu(L("Export")) {
+            Button(L("Export queue"),action:model.exportPending).keyboardShortcut("e").disabled(model.waiting==0)
+            Button(L("Cancel processing"),action:model.cancelAll).keyboardShortcut(".")
             Divider()
-            Button("Результаты и ошибки сессии") {openWindow(id:"results")}
-            Button("Очистить завершённые",action:model.clearFinished)
+            Button(L("Session results and errors")) {openWindow(id:"results")}
+            Button(L("Clear completed"),action:model.clearFinished)
         }
     }
 }
@@ -98,11 +98,11 @@ struct CompactWindowHost:NSViewRepresentable {
 
 struct NativeWindowControls:NSViewRepresentable {
     func makeNSView(context:Context)->NSView {
-        let button=NSButton(image:NSImage(systemSymbolName:"xmark",accessibilityDescription:"Close")!,target:context.coordinator,action:#selector(Coordinator.close(_:)))
+        let button=NSButton(image:NSImage(systemSymbolName:"xmark",accessibilityDescription:L("Close"))!,target:context.coordinator,action:#selector(Coordinator.close(_:)))
         button.symbolConfiguration=NSImage.SymbolConfiguration(pointSize:15,weight:.medium)
         button.isBordered=false
         button.contentTintColor = .secondaryLabelColor
-        button.setAccessibilityLabel("Close window")
+        button.setAccessibilityLabel(L("Close window"))
         return button
     }
     func updateNSView(_ nsView:NSView,context:Context) {}
