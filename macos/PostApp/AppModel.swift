@@ -54,7 +54,14 @@ import PostWorkspace
         workspace.exportBesideSources=UserDefaults.standard.object(forKey:"exportBesideSources") as? Bool ?? true
         do {
             try FileManager.default.createDirectory(at:folder,withIntermediateDirectories:true)
-            if FileManager.default.fileExists(atPath:settingsURL.path) { try workspace.load(JSONDecoder().decode(DefaultsArchive.self,from:Data(contentsOf:settingsURL))) }
+            if FileManager.default.fileExists(atPath: settingsURL.path) {
+                let stored = try JSONDecoder().decode(DefaultsArchive.self, from: Data(contentsOf: settingsURL))
+                let restored = try stored.restoringSelection()
+                try workspace.load(restored)
+                if stored.selectedPreset != restored.selectedPreset {
+                    events.append(L("Preset unavailable. Restored custom settings."))
+                }
+            }
             if let d=try? Data(contentsOf:modeURL),let mode=try? JSONDecoder().decode(PostWorkspace.PresentationMode.self,from:d) { workspace.mode=mode }
             if !workspace.exportBesideSources,let bookmark=try? Data(contentsOf:destinationURL) {
                 var stale=false
@@ -124,7 +131,13 @@ import PostWorkspace
     }
     func reapply() {do {try workspace.reapplyToWaiting()} catch {report(error.localizedDescription)}}
     func retry(_ id: UUID) {
-        workspace.retry(id)
+        guard workspace.retry(id) else {
+            if let row = workspace.queue.first(where: { $0.id == id }) {
+                importWarning = L("Already processed or queued — skipped:") + " " + row.source.lastPathComponent
+                if let importWarning { events.insert(importWarning, at: 0) }
+            }
+            return
+        }
         if workspace.queue.contains(where:{$0.id == id && $0.status == .pending}) {submit([id])}
         else {startWorker()}
     }

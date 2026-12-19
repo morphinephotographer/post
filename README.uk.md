@@ -5,11 +5,11 @@
 <p align="center"><a href="README.md">English</a> · <strong>Українська</strong> · <a href="README.ru.md">Русский</a></p>
 
 <p align="center">
-  <a href="https://github.com/morphinephotographer/post/releases/latest/download/post-0.2.0-macOS-arm64.dmg"><strong>Завантажити DMG</strong></a>
+  <a href="https://github.com/morphinephotographer/post/releases/latest/download/post-0.2.1-macOS-arm64.dmg"><strong>Завантажити DMG</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/morphinephotographer/post/releases/latest/download/post-0.2.0-macOS-arm64.zip"><strong>Завантажити ZIP</strong></a>
+  <a href="https://github.com/morphinephotographer/post/releases/latest/download/post-0.2.1-macOS-arm64.zip"><strong>Завантажити ZIP</strong></a>
 </p>
-<p align="center"><sub>Apple Silicon · macOS 14 або новіша · версія 0.2.0</sub></p>
+<p align="center"><sub>Apple Silicon · macOS 14 або новіша · версія 0.2.1</sub></p>
 
 <p align="center"><img src="docs/images/demo-uk.png" width="835" alt="Демо: post. стискає серію фотографій"></p>
 

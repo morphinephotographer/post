@@ -11,6 +11,7 @@ enum AppLanguage {
     }
     static let current = resolve(Locale.preferredLanguages)
     static let translations: [String: [String]] = [
+        "Preset unavailable. Restored custom settings.": ["Пресет недоступен. Восстановлены пользовательские настройки.", "Пресет недоступний. Відновлено власні налаштування."],
         "Home": ["Домой", "Головна"],
         "Queue": ["Очередь", "Черга"],
         "Settings": ["Настройки", "Налаштування"],

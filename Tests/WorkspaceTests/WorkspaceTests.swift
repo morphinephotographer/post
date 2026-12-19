@@ -41,12 +41,12 @@ import PostEngine
     var s=w.defaults.settings;s.quality=88;try w.commit(s);w.destination=URL(fileURLWithPath:"/tmp/two");w.retry(ids[0]);#expect(w.queue[0].request?.settings.quality==99);#expect(w.queue[0].request?.destination.path=="/tmp/one")
     try w.reapplyToWaiting();#expect(w.queue[0].request?.settings.quality==88);#expect(w.queue[0].request?.destination.path=="/tmp/two")
 }
-@Test func simplePausedDropKeepsSettingsUntilDestinationChosen() throws {
+@Test func simpleUsesCurrentSettingsAfterChoosingDestination() throws {
     var w=Workspace();w.mode = .simple
     var s=ProcessingSettings();s.quality=92;try w.commit(s)
     let ids=w.add([URL(fileURLWithPath:"/tmp/simple.tiff")]);#expect(throws:PostError.self){try w.submit(ids)}
     var later=s;later.quality=84;try w.commit(later);w.mode = .basic;w.destination=URL(fileURLWithPath:"/tmp/output")
-    try w.submit(ids);#expect(w.queue[0].request?.settings.quality==92)
+    try w.submit(ids);#expect(w.queue[0].request?.settings.quality==84)
     try w.reapplyToWaiting();#expect(w.queue[0].request?.settings.quality==84)
 }
 

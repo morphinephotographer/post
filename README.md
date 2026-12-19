@@ -5,11 +5,11 @@
 <p align="center"><strong>English</strong> · <a href="README.uk.md">Українська</a> · <a href="README.ru.md">Русский</a></p>
 
 <p align="center">
-  <a href="https://github.com/morphinephotographer/post/releases/latest/download/post-0.2.0-macOS-arm64.dmg"><strong>Download DMG</strong></a>
+  <a href="https://github.com/morphinephotographer/post/releases/latest/download/post-0.2.1-macOS-arm64.dmg"><strong>Download DMG</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/morphinephotographer/post/releases/latest/download/post-0.2.0-macOS-arm64.zip"><strong>Download ZIP</strong></a>
+  <a href="https://github.com/morphinephotographer/post/releases/latest/download/post-0.2.1-macOS-arm64.zip"><strong>Download ZIP</strong></a>
 </p>
-<p align="center"><sub>Apple Silicon · macOS 14 or later · version 0.2.0</sub></p>
+<p align="center"><sub>Apple Silicon · macOS 14 or later · version 0.2.1</sub></p>
 
 <p align="center"><img src="docs/images/demo-en.png" width="835" alt="Demo of post. compressing a batch of photos"></p>
 
